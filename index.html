@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starship AuditFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Roboto+Mono:wght@100..700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+      window.mermaid = mermaid;
+    </script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              lcars: {
+                orange: '#FF9900',
+                red: '#CC0000',
+                purple: '#9944FF',
+                blue: '#4455FF',
+                gold: '#FFCC00',
+                gray: '#999999',
+                bg: '#050505',
+                panel: '#111111',
+                coral: '#FF7F50'
+              }
+            },
+            fontFamily: {
+              lcars: ['Antonio', 'sans-serif'],
+              mono: ['Roboto Mono', 'monospace'],
+              header: ['Orbitron', 'sans-serif']
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'twinkle': 'twinkle 5s infinite linear',
+            },
+            keyframes: {
+              twinkle: {
+                '0%': { opacity: 0.2 },
+                '50%': { opacity: 1 },
+                '100%': { opacity: 0.2 },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        overflow: hidden; /* Prevent body scroll, handle in app */
+      }
+      /* Custom Scrollbar for Trek feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #FF9900;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FFCC00;
+      }
+      /* Markdown Styles */
+      .markdown-body h1 { font-size: 1.8em; color: #FF9900; margin-bottom: 0.5em; font-family: 'Antonio', sans-serif; text-transform: uppercase; }
+      .markdown-body h2 { font-size: 1.5em; color: #9944FF; margin-bottom: 0.5em; font-family: 'Antonio', sans-serif; text-transform: uppercase; }
+      .markdown-body h3 { font-size: 1.2em; color: #4455FF; margin-bottom: 0.5em; }
+      .markdown-body ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 1em; color: #cccccc; }
+      .markdown-body p { margin-bottom: 1em; line-height: 1.6; }
+      .markdown-body strong { color: #FFCC00; }
+      .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1em; border: 1px solid #4455FF; }
+      .markdown-body th { background: #111; color: #FF9900; padding: 8px; border: 1px solid #4455FF; text-align: left; }
+      .markdown-body td { padding: 8px; border: 1px solid #333; }
+      .mermaid { background: transparent; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-markdown": "https://esm.sh/react-markdown@9.0.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
